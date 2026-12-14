@@ -1,0 +1,24 @@
+{
+  "name": "layla-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "LAYLA E-Commerce: full-stack online store (React + Express + PostgreSQL)",
+  "workspaces": [
+    "backend",
+    "frontend"
+  ],
+  "scripts": {
+    "db:start": "npm run db:start -w backend",
+    "db:setup": "npm run db:migrate -w backend && npm run db:seed -w backend",
+    "dev": "concurrently -k -n api,web -c cyan,magenta \"npm run dev -w backend\" \"npm run dev -w frontend\"",
+    "build": "npm run build -w frontend",
+    "start": "npm run start -w backend",
+    "test": "npm run test -w backend && npm run test -w frontend"
+  },
+  "devDependencies": {
+    "concurrently": "^9.1.2"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
